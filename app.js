@@ -42,10 +42,11 @@ function entry(item,type) {
     ${image?`<img class="entry-image" src="${esc(image)}" alt="${esc(typeof item.imageAlt==='object'?[item.imageAlt.en,item.imageAlt.zh].filter(Boolean).join(' / '):item.imageAlt||'')}" loading="lazy">`:''}
     ${item.placeholder?'<span class="placeholder-label"><span lang="en">To be added</span> · 待补充</span>':''}
     <h3>${safeURL(item.url)?link(item.url,title):title}</h3>
-    ${pair(item.date,'date')}${pair(item.subtitle,'meta')}${pair(item.authors,'meta')}${pair(item.venue,'meta')}${pair(item.status,'meta')}${pair(item.description)}
+    ${pair(item.date,'date')}${pair(item.subtitle,'meta')}${pair(item.authors,'meta')}${pair(item.venue,'meta')}${pair(item.status,'status')}${pair(item.description)}
     ${item.abstract?`<details><summary><span lang="en">Abstract</span> / 摘要</summary>${pair(item.abstract)}</details>`:''}
     ${item.code?link(item.code,'<span lang="en">Repository</span> / 代码仓库'):''}
     ${tags?`<div class="tags">${tags}</div>`:''}
+    ${item.links?.length?`<div class="entry-links">${item.links.map(l=>link(l.url,esc([l.label?.en,l.label?.zh].filter(Boolean).join(' / ')))).join('')}</div>`:''}
   </article>`;
 }
 function subsection(key) {
@@ -63,7 +64,7 @@ function render() {
   $('#bio-note').innerHTML=pair(P.bioNote);
   $('#facts').innerHTML=(P.facts||[]).map(f=>`<div class="fact"><dt>${esc([f.label?.en,f.label?.zh].filter(Boolean).join(' / '))}</dt><dd>${pair(f.value)}</dd></div>`).join('');
   const email=typeof P.email==='string'&&/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(P.email)?`<a href="mailto:${esc(encodeURI(P.email))}"><span lang="en">Email</span> / 邮箱</a>`:'';
-  $('#contact').innerHTML=link(P.github,githubIcon+'GitHub')+email+link(P.cv?.en,'<span lang="en">CV (EN)</span>')+link(P.cv?.zh,'中文简历');
+  $('#contact').innerHTML=link(P.github,githubIcon+'GitHub')+link(P.orcid,'ORCID · 0009-0005-9432-2653')+email+link(P.cv?.en,'<span lang="en">CV (EN)</span>')+link(P.cv?.zh,'中文简历');
   $('#experience-content').innerHTML=['education','experience','awards'].map(subsection).join('');
   $('#research-content').innerHTML=['publications','competitions','projects'].map(subsection).join('');
   const photos=Array.isArray(P.photos)?P.photos:[];
