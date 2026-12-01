@@ -14,7 +14,14 @@ window.PROFILE = {
   publications: [],
   competitions: [],
   awards: [],
-  updates: [],
+  /* 基本资料未确认，显示明确占位。可增加 { label:{en:'...',zh:'...'}, value:{en:'...',zh:'...'} }。 */
+  facts: [
+    { label: { en: 'Current role', zh: '当前身份' }, value: { en: 'To be added', zh: '待补充' } },
+    { label: { en: 'Interests', zh: '兴趣方向' }, value: { en: 'To be added', zh: '待补充' } }
+  ],
+  /* 活动与日常相册：仅使用本人允许公开的照片，不放精确地址。 */
+  activities: [],
+  photos: [],
   projects: [{
     title: { zh: '中英文双语个人主页', en: 'Bilingual personal website' },
     description: { zh: '一个持续维护的个人空间，用于整理经历、文章与项目。', en: 'An evolving personal space for experiences, writing and projects.' },

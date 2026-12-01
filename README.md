@@ -1,65 +1,65 @@
-# 双语个人主页 / Bilingual personal website
+# 个人主页 / Personal website
 
-为 `jeffreyzhjin/jeffreyzhjin.github.io` 制作的纯静态主页，无构建依赖。保留原仓库 `me.jpg`；原 `index.html` 可从 Git 历史恢复。本次修改应通过独立分支和 PR 审查后再合并至 Pages 分支。
+中英文在同一页面配对显示，不再有语言切换或两个语言版本。顶部导航整合为四个主栏目，通过地址中的 `#about`、`#experience`、`#research`、`#activities` 切换；刷新、浏览器前进后退及直接链接均可使用。
+
+| 主栏目 | 内容 |
+| --- | --- |
+| About me / 基本资料 | 照片、姓名、简介、当前身份、兴趣、公开联系方式 |
+| Experience / 经历 | 教育经历、实习经历、荣誉奖项 |
+| Research & Competitions / 科研竞赛 | 发表文章、竞赛项目、GitHub 项目 |
+| Activities / 活动 | 日常相册、活动记录 |
 
 ## 预览与发布
 
-直接打开 `index.html` 即可预览。也可以在本目录运行 `python -m http.server 8000` 后访问 `http://localhost:8000`。无需安装包。
+直接打开 `index.html`，或在本目录运行 `python -m http.server 8000` 后访问 `http://localhost:8000`。纯静态，无需安装包或构建。通过原仓库草稿 PR 审查后合并到 Pages 发布分支；本方案不更改既有 Pages 配置。
 
-合并至原仓库的 GitHub Pages 发布分支后，由既有 Pages 设置发布；本方案不更改 Pages 配置，也不引入其他托管服务。
+## 内容维护
 
-## 日常维护
+只需修改 `content.js`；`index.html` 为结构，`styles.css` 为样式，`app.js` 为配对渲染与交互。
 
-所有个人内容在 `content.js`；布局在 `index.html`，样式在 `styles.css`，双语界面与交互在 `app.js`。
+所有双语字段采用 `{ en: 'English text', zh: '中文内容' }`，英文与中文同时展示。若两者完全相同（例如用户名），只显示一次。无需手写 HTML，文本会自动转义。只允许 HTTPS 链接和安全的本地相对路径。
 
-中英文值均采用 `{ zh: '中文内容', en: 'English content' }`，默认英文，记住访客语言选择。主题依次为跟随系统、浅色、深色。禁用浏览器存储时仍可切换，刷新后恢复默认。
+`name`、`tagline`、`bio`、`bioNote` 管理简介；`facts` 管理基本资料；`email`、`cv.en`、`cv.zh` 留空时不显示联系方式或下载入口。
 
-目前仅确认了 GitHub 用户名及主页仓库。原页面“陈皓”、学校、论文、奖项、示例邮箱和仓库均未作为个人事实沿用；旧对话助手推测的学校、实习机构与未来入学日期也未沿用。空数组显示明确“待补充”占位，不代表无经历或已获成果。
-
-修改 `name`、`tagline`、`bio`、`bioNote` 后填写对应数组：
-
-| 数组 | 内容 |
-| --- | --- |
-| education | 教育经历 |
-| experience | 实习经历 |
-| publications | 发表文章 |
-| competitions | 竞赛与项目 |
-| awards | 荣誉奖项 |
-| projects | 精选 GitHub 项目 |
-| updates | 近期动态 |
-
-每条内容格式（复制到相应数组内，替换所有占位后删除 `placeholder`）：
+教育、实习、奖项、文章、竞赛、GitHub 项目分别修改 `education`、`experience`、`awards`、`publications`、`competitions`、`projects` 数组。空数组显示明确待补充。条目格式如下，填完所有占位再删除 `placeholder`：
 
 ```javascript
 {
   placeholder: true,
-  title: { zh: '待补充：学校或机构', en: 'To be added: institution' },
-  subtitle: { zh: '待补充：学位或岗位', en: 'To be added: degree or role' },
-  date: { zh: '待补充：起止时间', en: 'To be added: dates' },
-  description: { zh: '待补充：可公开的个人贡献', en: 'To be added: public contribution' },
+  title: { en: 'To be added: institution / project', zh: '待补充：机构或项目名称' },
+  subtitle: { en: 'To be added: degree / role', zh: '待补充：学位或岗位' },
+  date: { en: 'To be added: dates', zh: '待补充：起止时间' },
+  description: { en: 'To be added: public contribution', zh: '待补充：可公开的个人贡献' },
   tags: ['Optional tag'],
   url: ''
 }
 ```
 
-文章还可填写 `authors`、`venue`、`status`、`abstract`（均为中英文对象）、`image`（本地图路径）、`imageAlt`（中英文对象）、`code`（代码链接）。作者排序、发表状态、日期和 DOI 必须核实，投稿不写成录用。不填写的字段直接省略。
+文章还可使用双语字段 `authors`、`venue`、`status`、`abstract`，以及 `image`、`imageAlt`（双语）、`code`。发表状态、作者排序、DOI 等请按核实后的实际情况填写。
 
-`email` 默认为空；`cv.zh`、`cv.en` 为空时隐藏下载入口。准备好公开版简历后加入本地文件路径。只有 HTTPS 链接和安全的本地相对路径会显示为链接；不依赖第三方接口，不自动拉取仓库，也不展示虚构 Star 或 Fork 数据。
+## 添加日常照片与活动
 
-## 公开与私人内容
+把可以公开的照片放入 `photos/` 文件夹，在 `photos` 数组添加：
 
-这是公开的 GitHub Pages，所有已提交源码和内容都可能被访问，包括不显示在界面上的字段。不要把私人笔记、手机号、家庭住址、证件信息、客户名称、内部咨询材料或财务数据放入仓库。私人档案请保存在仓库外的私有位置。修改内容前先确认是否适合公开。
+```javascript
+{
+  src: 'photos/example.jpg',
+  alt: { en: 'Describe the photo for accessibility', zh: '描述照片内容，方便无障碍阅读' },
+  caption: { en: 'English caption', zh: '中文照片说明' },
+  date: { en: '2026.12', zh: '2026 年 12 月' }
+}
+```
 
-## 原始资料与还原
+以上仅为字段示例，默认相册为空，没有虚构日常照片。`activities` 可按通用条目格式填写活动记录，非空时显示在相册下方。支持响应式网格与图片缺失提示。
 
-原始版本：`feb4410618738a8b060c2a7b2853b0098dd4d48b`。
+## 公开范围与原文件
 
-原 `index.html` blob：`ab89debfb957c3e58970e765d8ed4eeca28fc224`。
+GitHub Pages 和公开仓库不是私人存储：不要提交私人日记、精确住址、证件信息、内部项目材料等。照片上传前自行确认愿意公开，并移除定位等不适合公开的元数据。姓名、身份、教育、实习、论文及奖项未核实部分保持占位；没有沿用原页面“陈皓”等示例事实，也没有照抄参考截图中他人的经历。
 
-原 `me.jpg` blob：`343df0730bd8fcf979f9cace444c5ba8a4466389`，保持不变。注意实际文件内容为 PNG，保留用户原文件名，浏览器可按内容识别。
+`me.jpg` 保持原始文件不变（实际格式为 PNG，1254 × 1254，无 EXIF）。Git blob SHA：`343df0730bd8fcf979f9cace444c5ba8a4466389`。原 `index.html` 保留在提交 `feb4410618738a8b060c2a7b2853b0098dd4d48b` 的 Git 历史中。本次修改继续使用同一草稿 PR，未合并到线上。
 
-参考了用户截图中的侧栏与内容布局。参考网址 `https://sunmoumou1.github.io/` 本次读取失败，未声称复刻其当前内容。未加入访问追踪、远程字体或第三方脚本。
+## 设计与验证
 
-## 已完成验证
+参考最新截图的同页双语、顶部导航与酒红色视觉方向。三种主题（系统、浅色、深色）记住选择，不调用第三方接口，无追踪脚本或远程字体。浏览器禁止存储时仍可使用。
 
-通过真实 Chrome 浏览器检查：中英文切换及刷新记忆、三种主题状态、320/375/768/1024/1440px 两种语言下无页面横向溢出、栏目跳转、文章摘要展开、HTML 转义与危险链接过滤、浏览器存储不可用与头像缺失时的降级。没有 JavaScript 运行错误。已查看桌面与手机截图。下载原图后计算 Git blob 哈希，与原仓库完全一致，图片无 EXIF 字段。
+已用真实 Chrome 检查四个导航、中英文同时展示、栏目直达与刷新、前进后退、主题记忆、320/375/768/1024/1440px 四页布局、双语摘要、相册照片与说明、内容转义、危险链接过滤、存储受限和图片缺失降级。无 JavaScript 运行错误，并已查看桌面及手机截图。
