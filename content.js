@@ -146,8 +146,6 @@ window.PROFILE = {
 
   // ==================================================
   // 5. PUBLICATIONS 已发表论文
-  // highlight: true 表示作者姓名加粗
-  // metrics 为论文发表时已公布的期刊评价指标
   // ==================================================
 
   publications: [
@@ -246,7 +244,6 @@ window.PROFILE = {
 
   // ==================================================
   // 6. MANUSCRIPTS UNDER REVIEW 在投论文
-  // metrics 为目前最新的期刊评价指标
   // ==================================================
 
   manuscripts: [
@@ -317,7 +314,7 @@ window.PROFILE = {
       },
 
       venue: {
-        en: 'Scientia Geographica Sinica',
+        en: 'Geographical Science',
         zh: '地理科学'
       },
 
@@ -357,7 +354,7 @@ window.PROFILE = {
         en: 'National First Prize',
         zh: '国家级一等奖'
       },
-          
+
       date: '2026'
     },
 
@@ -395,7 +392,7 @@ window.PROFILE = {
         en: 'National Excellence Award',
         zh: '国家级优秀奖'
       },
-      
+
       date: '2024'
     },
 
@@ -433,7 +430,7 @@ window.PROFILE = {
         en: 'Provincial Undergraduate Innovation Project',
         zh: '省级大创项目'
       },
-      
+
       date: '2026'
     },
 
@@ -452,7 +449,7 @@ window.PROFILE = {
         en: 'University Red Journey Project',
         zh: '校级红旅项目'
       },
-      
+
       date: '2026'
     },
 
@@ -471,8 +468,131 @@ window.PROFILE = {
         en: 'University Research Training Project',
         zh: '校级科研训练'
       },
-          
+
       date: '2025'
+    }
+
+  ],
+
+
+  // ==================================================
+  // 8. GITHUB PROJECTS 开发项目
+  // ==================================================
+
+  projects: [
+
+    {
+      title: {
+        en: 'Commerce Operations Intelligence',
+        zh: '电商经营分析与用户留存决策系统'
+      },
+
+      description: {
+        en: 'A decision-oriented dashboard for diagnosing commerce KPI anomalies and translating customer segments into retention actions.',
+        zh: '面向电商经营分析的决策看板，覆盖核心指标异常识别、收入驱动因素拆解、RFM 用户分层、留存分析与行动优先级。'
+      },
+
+      cover: 'https://raw.githubusercontent.com/jeffreyzhjin/commerce-operations-intelligence/main/screenshots/01-executive-diagnosis.png',
+
+      demo: 'https://zhang-jin-commerce-operations.streamlit.app/',
+
+      repo: 'https://github.com/jeffreyzhjin/commerce-operations-intelligence',
+
+      stack: [
+        'Python',
+        'Streamlit',
+        'Pandas',
+        'Plotly'
+      ]
+    },
+
+    {
+      title: {
+        en: 'Evidence-Grounded Business Research Agent',
+        zh: '基于证据的商业研究决策助手'
+      },
+
+      description: {
+        en: 'An AI research assistant that converts open-ended business questions into structured research plans, source evaluation and cited decision briefs.',
+        zh: '将开放式商业问题转化为结构化研究计划，完成网页证据检索、来源质量评估，并生成带来源编号的中文决策简报。'
+      },
+
+      cover: 'https://raw.githubusercontent.com/jeffreyzhjin/business-research-decision-agent/main/docs/images/step-04-brief.png',
+
+      demo: 'https://business-research-decision-agent.vercel.app/',
+
+      repo: 'https://github.com/jeffreyzhjin/business-research-decision-agent',
+
+      stack: [
+        'Python',
+        'FastAPI',
+        'Pydantic',
+        'Groq API',
+        'Tavily API',
+        'JavaScript'
+      ]
+    },
+
+    {
+      title: {
+        en: 'Low-altitude Economy Scenario Strategy',
+        zh: '低空经济场景战略分析与决策模拟器'
+      },
+
+      description: {
+        en: 'A transparent scenario-prioritization model comparing low-altitude economy opportunities through adjustable criteria, scenario rankings and sensitivity analysis.',
+        zh: '围绕低空经济六类应用场景开展战略比较，支持多维指标评价、权重调整、场景优先级排序及敏感性分析。'
+      },
+
+      cover: 'https://raw.githubusercontent.com/jeffreyzhjin/low-altitude-economy-strategy/main/screenshots/01-decision-view.png',
+
+      demo: 'https://zhang-jin-low-altitude-strategy.streamlit.app/',
+
+      repo: 'https://github.com/jeffreyzhjin/low-altitude-economy-strategy',
+
+      stack: [
+        'Python',
+        'Streamlit',
+        'Scenario Analysis',
+        'Excel Model'
+      ],
+
+      resources: [
+        {
+          label: 'Strategy Brief',
+          url: 'https://github.com/jeffreyzhjin/low-altitude-economy-strategy/blob/main/report/low-altitude-economy-strategy-brief.pdf'
+        },
+        {
+          label: 'Decision Model',
+          url: 'https://github.com/jeffreyzhjin/low-altitude-economy-strategy/blob/main/model/low-altitude-scenario-model.xlsx'
+        }
+      ]
+    },
+
+    {
+      title: {
+        en: 'AI Job Insight Assistant',
+        zh: 'AI 求职洞察与岗位匹配助手'
+      },
+
+      description: {
+        en: 'An AI-powered assistant that converts job descriptions into structured requirements, evidence-based resume matching, capability gaps and interview preparation.',
+        zh: '通过 AI 解析岗位描述，提取任职要求，开展简历证据匹配、能力差距分析及针对性面试准备。'
+      },
+
+      cover: 'https://raw.githubusercontent.com/jeffreyzhjin/ai-job-insight-assistant/main/screenshots/02-analysis-result.png',
+
+      demo: 'https://zhang-jin-ai-job-insight.streamlit.app/',
+
+      repo: 'https://github.com/jeffreyzhjin/ai-job-insight-assistant',
+
+      stack: [
+        'Python',
+        'Streamlit',
+        'Pandas',
+        'Pydantic',
+        'OpenAI API'
+      ]
     }
 
   ]

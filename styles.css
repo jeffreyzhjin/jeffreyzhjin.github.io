@@ -7,7 +7,6 @@
 
 /* ==================================================
    1. COLOR SYSTEM
-   原有蓝灰配色
    ================================================== */
 
 :root {
@@ -189,7 +188,6 @@ button:focus-visible {
 
 /* ==================================================
    3. HEADER & NAVIGATION
-   顶部导航
    ================================================== */
 
 .site-header {
@@ -396,7 +394,6 @@ button:focus-visible {
 
 /* ==================================================
    4. MAIN PAGE
-   页面整体布局
    ================================================== */
 
 main {
@@ -419,8 +416,6 @@ h1:focus {
 
 }
 
-
-/* 隐藏正文中重复的三个一级标题 */
 
 .page-heading,
 .page-intro {
@@ -447,7 +442,6 @@ h1:focus {
 
 /* ==================================================
    5. ABOUT ME
-   个人信息、照片、姓名
    ================================================== */
 
 .about-card {
@@ -563,8 +557,6 @@ h1:focus {
 }
 
 
-/* 英文姓名与中文姓名分别显示 */
-
 #name {
 
     display: flex;
@@ -615,8 +607,6 @@ h1:focus {
 
 }
 
-
-/* 删除原有职业定位介绍 */
 
 #tagline,
 .tagline {
@@ -698,7 +688,6 @@ h1:focus {
 
 /* ==================================================
    7. SUBSECTION HEADINGS
-   二级栏目标题
    ================================================== */
 
 .about-details {
@@ -757,7 +746,6 @@ h1:focus {
 
 /* ==================================================
    8. EDUCATION & INTERNSHIP EXPERIENCE
-   教育经历与实习经历
    ================================================== */
 
 .history-row {
@@ -878,8 +866,6 @@ h1:focus {
 }
 
 
-/* 学位、专业、部门和岗位：中英文同行 */
-
 .history-subtitle {
 
     color: var(--muted);
@@ -905,8 +891,6 @@ h1:focus {
 
 }
 
-
-/* 时间统一右对齐、蓝色加粗 */
 
 .history-date {
 
@@ -960,7 +944,6 @@ h1:focus {
 
 /* ==================================================
    9. HONORS AND AWARDS
-   荣誉与奖项
    ================================================== */
 
 .award-line {
@@ -1016,7 +999,6 @@ h1:focus {
 
 /* ==================================================
    10. PUBLICATIONS
-   标准引用格式
    ================================================== */
 
 .citation-row {
@@ -1082,7 +1064,6 @@ h1:focus {
 
 /* ==================================================
    11. RESEARCH
-   在投论文、竞赛与科研项目
    ================================================== */
 
 .research-entry {
@@ -1135,8 +1116,6 @@ h1:focus {
 }
 
 
-/* RESEARCH 英文标题单独一行 */
-
 .research-title span[lang="en"] {
 
     display: block;
@@ -1151,8 +1130,6 @@ h1:focus {
 
 }
 
-
-/* RESEARCH 中文标题另起一行 */
 
 .research-title span[lang="zh-CN"] {
 
@@ -1170,8 +1147,6 @@ h1:focus {
 
 }
 
-
-/* 竞赛日期右对齐 */
 
 .research-date {
 
@@ -1217,8 +1192,6 @@ h1:focus {
 }
 
 
-/* 期刊名称 */
-
 .research-venue {
 
     margin: 6px 0;
@@ -1242,8 +1215,6 @@ h1:focus {
 
 }
 
-
-/* 审稿状态和获奖等级 */
 
 .research-status {
 
@@ -1276,7 +1247,6 @@ h1:focus {
 
 /* ==================================================
    12. JOURNAL METRICS
-   期刊评价指标标签
    ================================================== */
 
 .journal-metrics {
@@ -1328,7 +1298,6 @@ h1:focus {
 
 /* ==================================================
    13. FOOTER
-   仅保留三个联系方式图标
    ================================================== */
 
 footer {
@@ -1378,8 +1347,388 @@ footer {
 
 
 /* ==================================================
-   14. TABLET RESPONSIVE
-   平板适配
+   14. RESEARCH CARDS
+   三个独立科研卡片
+   ================================================== */
+
+.research-groups {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 24px;
+
+}
+
+
+.research-card {
+
+    min-width: 0;
+
+    padding: 30px 40px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--line);
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.research-card .subheading {
+
+    margin-bottom: 14px;
+
+}
+
+
+.research-card .research-entry:last-child {
+
+    border-bottom: none;
+
+    padding-bottom: 4px;
+
+}
+
+
+/* ==================================================
+   15. GITHUB PROJECTS
+   ================================================== */
+
+.project-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+    align-items: stretch;
+
+}
+
+
+.project-card {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: var(--surface);
+
+    border: 1px solid var(--line);
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+
+.project-card:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 22px #25324012;
+
+}
+
+
+.project-cover {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background: var(--soft);
+
+    border-bottom: 1px solid var(--line);
+
+}
+
+
+.project-cover img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+}
+
+
+.project-number {
+
+    position: absolute;
+
+    top: 14px;
+
+    left: 14px;
+
+    padding: 5px 11px;
+
+    border-radius: 5px;
+
+    background: var(--accent);
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+    letter-spacing: 0.08em;
+
+}
+
+
+.project-body {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 23px 25px 25px;
+
+}
+
+
+.project-kicker {
+
+    margin-bottom: 9px;
+
+    color: var(--accent);
+
+    font-size: 11px;
+
+    font-weight: 750;
+
+    letter-spacing: 0.12em;
+
+}
+
+
+.project-title {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    margin: 0 0 12px;
+
+    line-height: 1.55;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.project-title span[lang="en"] {
+
+    color: var(--text);
+
+    font-size: 18px;
+
+    font-weight: 750;
+
+}
+
+
+.project-title span[lang="zh-CN"] {
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+}
+
+
+.project-description {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.85;
+
+}
+
+
+.project-description p {
+
+    margin: 0;
+
+}
+
+
+.project-description p[lang="zh-CN"] {
+
+    margin-top: 6px;
+
+    color: var(--muted);
+
+}
+
+
+.project-stack {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-top: 16px;
+
+}
+
+
+.project-tag {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 3px 9px;
+
+    border: 1px solid var(--line);
+
+    border-radius: 4px;
+
+    background: var(--soft);
+
+    color: var(--accent);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    line-height: 1.7;
+
+}
+
+
+.project-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-top: auto;
+
+    padding-top: 20px;
+
+}
+
+
+.project-action {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 8px 12px;
+
+    border: 1px solid var(--line);
+
+    border-radius: 5px;
+
+    font-size: 12px;
+
+    font-weight: 650;
+
+    line-height: 1.5;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease,
+        transform 0.15s ease;
+
+}
+
+
+.project-action:hover {
+
+    text-decoration: none;
+
+    transform: translateY(-1px);
+
+}
+
+
+.project-action-primary {
+
+    background: var(--accent);
+
+    border-color: var(--accent);
+
+    color: #ffffff;
+
+}
+
+
+.project-action-primary:hover {
+
+    background: var(--text);
+
+    border-color: var(--text);
+
+    color: #ffffff;
+
+}
+
+
+.project-action-secondary {
+
+    background: transparent;
+
+    color: var(--accent);
+
+}
+
+
+.project-action-secondary:hover {
+
+    background: var(--soft);
+
+    color: var(--accent);
+
+}
+
+
+/* ==================================================
+   16. TABLET RESPONSIVE
    ================================================== */
 
 @media (max-width: 1150px) {
@@ -1425,6 +1774,10 @@ footer {
 }
 
 
+/* ==================================================
+   17. SMALL TABLET RESPONSIVE
+   ================================================== */
+
 @media (max-width: 850px) {
 
     .header-inner {
@@ -1453,7 +1806,7 @@ footer {
 
         justify-content: center;
 
-        gap: 36px;
+        gap: 24px;
 
         margin-top: 10px;
 
@@ -1477,12 +1830,31 @@ footer {
 
     }
 
+    .project-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 16px;
+
+    }
+
+    .project-body {
+
+        padding: 20px 18px;
+
+    }
+
+    .project-title span[lang="en"] {
+
+        font-size: 16px;
+
+    }
+
 }
 
 
 /* ==================================================
-   15. MOBILE RESPONSIVE
-   手机端适配
+   18. MOBILE RESPONSIVE
    ================================================== */
 
 @media (max-width: 600px) {
@@ -1529,19 +1901,19 @@ footer {
 
         justify-content: space-between;
 
-        gap: 10px;
+        gap: 8px;
 
     }
 
     #navigation a span[lang="en"] {
 
-        font-size: 13px;
+        font-size: 11px;
 
     }
 
     #navigation a span[lang="zh-CN"] {
 
-        font-size: 12px;
+        font-size: 11px;
 
     }
 
@@ -1784,11 +2156,65 @@ footer {
 
     }
 
+    /* RESEARCH 独立卡片 */
+
+    .research-groups {
+
+        gap: 18px;
+
+    }
+
+    .research-card {
+
+        padding: 22px 18px;
+
+    }
+
+    /* GITHUB PROJECTS */
+
+    .project-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 18px;
+
+    }
+
+    .project-body {
+
+        padding: 19px 18px 21px;
+
+    }
+
+    .project-title span[lang="en"] {
+
+        font-size: 16px;
+
+    }
+
+    .project-title span[lang="zh-CN"] {
+
+        font-size: 14px;
+
+    }
+
+    .project-description {
+
+        font-size: 13px;
+
+    }
+
+    .project-actions {
+
+        gap: 8px;
+
+    }
+
 }
 
 
 /* ==================================================
-   16. ACCESSIBILITY & PRINT
+   19. ACCESSIBILITY & PRINT
    ================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1860,7 +2286,8 @@ footer {
 
     .history-row,
     .citation-row,
-    .research-entry {
+    .research-entry,
+    .project-card {
 
         break-inside: avoid;
 

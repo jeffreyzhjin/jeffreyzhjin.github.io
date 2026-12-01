@@ -1,21 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jin Zhang 张进 · Personal Website</title>
-<link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="styles.css">
-<script src="content.js" defer></script>
-<script src="app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jin Zhang 张进 · Personal Website</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
+
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="#about">
       <span class="monogram">J.</span>
       <span id="brand-name">Jin Zhang 张进</span>
     </a>
+
     <nav id="navigation">
       <a href="#about">
         <span lang="en">ABOUT ME</span>
@@ -29,30 +32,39 @@
         <span lang="en">RESEARCH</span>
         <span lang="zh-CN">科研竞赛</span>
       </a>
+      <a href="#projects">
+        <span lang="en">PROJECTS</span>
+        <span lang="zh-CN">开发项目</span>
+      </a>
     </nav>
+
     <button class="theme" id="theme" type="button"
       aria-label="Switch theme">◐</button>
   </div>
 </header>
 
 <main>
+
   <section class="page" id="about">
     <div class="page-heading">
       <h1>ABOUT ME <span lang="zh-CN">关于我</span></h1>
       <span class="heading-rule"></span>
     </div>
+
     <div class="about-card">
       <aside class="profile">
         <div class="portrait">
           <img id="photo" src="portrait.jpg" alt="Portrait">
         </div>
       </aside>
+
       <div class="about-content">
         <h2 id="name"></h2>
         <div class="tagline" id="tagline"></div>
         <div class="contact" id="contact"></div>
       </div>
     </div>
+
     <div class="content-card about-details" id="about-content"></div>
   </section>
 
@@ -69,12 +81,22 @@
       <h1>RESEARCH <span lang="zh-CN">科研竞赛</span></h1>
       <span class="heading-rule"></span>
     </div>
-    <div class="content-card" id="research-content"></div>
+    <div id="research-content" class="research-groups"></div>
   </section>
+
+  <section class="page" id="projects" hidden>
+    <div class="page-heading">
+      <h1>PROJECTS <span lang="zh-CN">开发项目</span></h1>
+      <span class="heading-rule"></span>
+    </div>
+    <div id="projects-content" class="project-grid"></div>
+  </section>
+
 </main>
 
 <footer>
   <div class="footer-contact" id="footer-contact"></div>
 </footer>
+
 </body>
 </html>

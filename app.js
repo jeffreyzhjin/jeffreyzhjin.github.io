@@ -75,6 +75,7 @@ function inline(value) {
   }
 
   return [
+
     value.en
       ? `<span lang="en">${esc(value.en)}</span>`
       : '',
@@ -428,6 +429,176 @@ function entry(item) {
 
 
 // ==================================================
+// 8.5 RESEARCH CARDS
+// ==================================================
+
+function researchCard(en, zh, items) {
+
+  const rows = (items || []).map(entry).join('');
+
+  if (!rows) return '';
+
+  return `
+    <section class="research-card">
+
+      <h2 class="subheading">
+
+        <span lang="en">${esc(en)}</span>
+
+        <span lang="zh-CN">${esc(zh)}</span>
+
+      </h2>
+
+      <div class="research-card-body">
+
+        ${rows}
+
+      </div>
+
+    </section>
+  `;
+
+}
+
+
+// ==================================================
+// 8.6 GITHUB PROJECTS
+// ==================================================
+
+function projectCard(item, index) {
+
+  const number = String(index + 1).padStart(2, '0');
+
+  const title = item.title || {};
+
+  const cover = safeURL(item.cover);
+
+  const demo = safeURL(item.demo);
+
+  const repo = safeURL(item.repo);
+
+  const stack = Array.isArray(item.stack)
+    ? item.stack
+    : [];
+
+  const resources = (item.resources || [])
+    .map(resource => {
+
+      const url = safeURL(resource.url);
+
+      if (!url) return '';
+
+      return `
+        <a
+          class="project-action project-action-secondary"
+          href="${esc(url)}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ${esc(resource.label)} ↗
+        </a>
+      `;
+
+    })
+    .join('');
+
+  const tags = stack.map(tag => `
+
+    <span class="project-tag">
+
+      ${esc(tag)}
+
+    </span>
+
+  `).join('');
+
+  return `
+    <article class="project-card">
+
+      <div class="project-cover">
+
+        ${cover ? `
+          <img
+            src="${esc(cover)}"
+            alt="${esc(title.en || title.zh || 'Project screenshot')}"
+            loading="lazy"
+            decoding="async"
+          >
+        ` : ''}
+
+        <span class="project-number">
+
+          ${number}
+
+        </span>
+
+      </div>
+
+      <div class="project-body">
+
+        <div class="project-kicker">
+
+          PORTFOLIO PROJECT ${number}
+
+        </div>
+
+        <h3 class="project-title">
+
+          ${title.en ? `
+            <span lang="en">${esc(title.en)}</span>
+          ` : ''}
+
+          ${title.zh ? `
+            <span lang="zh-CN">${esc(title.zh)}</span>
+          ` : ''}
+
+        </h3>
+
+        ${pair(item.description, 'project-description')}
+
+        <div class="project-stack">
+
+          ${tags}
+
+        </div>
+
+        <div class="project-actions">
+
+          ${demo ? `
+            <a
+              class="project-action project-action-primary"
+              href="${esc(demo)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Live Demo ↗
+            </a>
+          ` : ''}
+
+          ${repo ? `
+            <a
+              class="project-action project-action-secondary"
+              href="${esc(repo)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub Repository ↗
+            </a>
+          ` : ''}
+
+          ${resources}
+
+        </div>
+
+      </div>
+
+    </article>
+  `;
+
+}
+
+
+// ==================================================
 // 9. SOCIAL ICONS
 // ==================================================
 
@@ -593,7 +764,7 @@ function render() {
 
     section(
       'HONORS AND AWARDS',
-      '荣誉与奖项',
+      '荣誉奖项',
       (P.awards || []).map(award).join('')
     );
 
@@ -609,21 +780,44 @@ function render() {
 
   // RESEARCH
 
+  const competitionItems =
+    (P.competitions || []).slice(0, 4);
+
+  const researchProjectItems =
+    (P.competitions || []).slice(4);
+
   $('#research-content').innerHTML =
 
-    section(
+    researchCard(
       'MANUSCRIPTS UNDER REVIEW',
       '在投论文',
-      (P.manuscripts || []).map(entry).join('')
+      P.manuscripts || []
     )
 
     +
 
-    section(
-      'COMPETITIONS & PROJECTS',
-      '竞赛与项目',
-      (P.competitions || []).map(entry).join('')
+    researchCard(
+      'COMPETITIONS',
+      '科创竞赛',
+      competitionItems
+    )
+
+    +
+
+    researchCard(
+      'RESEARCH PROJECTS',
+      '科研项目',
+      researchProjectItems
     );
+
+
+  // GITHUB PROJECTS
+
+  $('#projects-content').innerHTML =
+
+    (P.projects || [])
+      .map(projectCard)
+      .join('');
 
 }
 
@@ -637,7 +831,8 @@ function navigate() {
   const pages = [
     'about',
     'publications',
-    'research'
+    'research',
+    'projects'
   ];
 
   const raw = location.hash.slice(1);
@@ -667,8 +862,11 @@ function navigate() {
   });
 
   document.title = [
+
     P.name?.en,
+
     P.name?.zh
+
   ].filter(Boolean).join(' ') + ' · Personal Website';
 
   window.scrollTo(0, 0);
