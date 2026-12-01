@@ -49,10 +49,27 @@ function entry(item,type) {
     ${item.links?.length?`<div class="entry-links">${item.links.map(l=>link(l.url,esc([l.label?.en,l.label?.zh].filter(Boolean).join(' / ')))).join('')}</div>`:''}
   </article>`;
 }
+// Education and internships share three compact text rows beside a local logo.
+function historyText(value) {
+  if (!value) return '';
+  if (typeof value !== 'object') return esc(value);
+  return [value.en?`<span lang="en">${esc(value.en)}</span>`:'',value.zh&&value.zh!==value.en?`<span lang="zh-CN">${esc(value.zh)}</span>`:''].filter(Boolean).join(' <span class="history-separator" aria-hidden="true">/</span> ');
+}
+function historyEntry(item) {
+  const logo=safeURL(item.logo);
+  return `<article class="history-row">
+    <div class="history-logo">${logo?`<img src="${esc(logo)}" alt="${esc(typeof item.title==='object'?[item.title.en,item.title.zh].filter(Boolean).join(' / '):item.title)} Logo" width="68" height="68">`:''}</div>
+    <div class="history-copy">
+      <h3 class="history-name">${historyText(item.title)}</h3>
+      <p class="history-meta">${historyText(item.subtitle)}${item.date?` <span class="history-separator" aria-hidden="true">·</span> <span class="history-date">${historyText(item.date)}</span>`:''}</p>
+      <p class="history-description">${historyText(item.description)}</p>
+    </div>
+  </article>`;
+}
 function subsection(key) {
   const items=Array.isArray(P[key])?P[key]:[];
   return `<div class="subsection" id="${key}-list"><h2 class="subheading"><span lang="en">${headings[key][0]}</span><span lang="zh-CN">${headings[key][1]}</span></h2>
-    ${items.length?items.map(item=>entry(item,key)).join(''):`<div class="empty"><span class="placeholder-label"><span lang="en">To be added</span> · 待补充</span>${pair(hints[key])}</div>`}</div>`;
+    ${items.length?items.map(item=>['education','experience'].includes(key)?historyEntry(item):entry(item,key)).join(''):`<div class="empty"><span class="placeholder-label"><span lang="en">To be added</span> · 待补充</span>${pair(hints[key])}</div>`}</div>`;
 }
 const githubIcon='<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>';
 function render() {

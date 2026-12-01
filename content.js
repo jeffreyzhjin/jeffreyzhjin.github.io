@@ -21,10 +21,13 @@ window.PROFILE = {
     { label:{en:'Product & Delivery',zh:'产品与交付'},value:{en:'Streamlit, Pydantic, GitHub, LaTeX & NVivo',zh:'Streamlit、Pydantic、GitHub、LaTeX 与 NVivo'} }
   ],
   education: [
-    {title:{en:'Renmin University of China',zh:'中国人民大学'},subtitle:{en:'Low-altitude Intelligence and Smart Governance · Master’s (incoming)',zh:'低空智能与智慧治理 · 硕士（已推免，尚未入学）'},date:{en:'2027.09–2029.06 · Expected',zh:'预计 2027.09—2029.06'},description:{en:'Recommended admission; postgraduate study is expected to begin in September 2027.',zh:'已获得推免资格，预计 2027 年 9 月开始研究生阶段学习。'}},
-    {title:{en:'Northeastern University',zh:'东北大学'},subtitle:{en:'Urban Planning · Undergraduate, Class of 2022',zh:'城乡规划 · 2022 级本科生'},date:{en:'2022.09–2027.06 · Expected graduation',zh:'2022.09—2027.06（预计毕业）'},description:{en:'Research and practice in urban public services, the built environment, rural revitalization, and data-driven decision-making.',zh:'围绕城市公共服务、建成环境、乡村振兴与数据驱动决策开展研究和实践。'}}
+    {title:{en:'Renmin University of China',zh:'中国人民大学'},logo:'assets/logos/ruc.png',subtitle:{en:'Master’s · Low-altitude Intelligence & Smart Governance',zh:'硕士 · 低空智能与智慧治理'},date:{en:'2027.09–2029.06 (expected)',zh:'预计'},description:{en:'Admitted by recommendation; studies begin in September 2027.',zh:'已推免，尚未入学，预计 2027 年 9 月入学。'}},
+    {title:{en:'Northeastern University',zh:'东北大学'},logo:'assets/logos/neu.png',subtitle:{en:'Undergraduate · Urban Planning',zh:'本科 · 城乡规划'},date:{en:'2022.09–2027.06 (expected graduation)',zh:'预计毕业'},description:{en:'Focus on urban public services and spatial data analysis.',zh:'关注城市公共服务与空间数据分析。'}}
   ],
-  experience: [],
+  experience: [
+    {title:{en:'CIIC Management Consulting Co., Ltd.',zh:'中智管理咨询有限公司'},logo:'assets/logos/ciic.png',subtitle:{en:'Project Assistant · Management Consulting',zh:'项目助理 · 管理咨询'},description:{en:'Policy research, fieldwork and financial analysis for SOE reform.',zh:'参与国企改革咨询，开展政策研究、企业调研及财务测算。'}},
+    {title:{en:'China Construction Bank',zh:'中国建设银行'},logo:'assets/logos/ccb.svg',subtitle:{en:'Branch Intern',zh:'营业网点实习生'},date:'2025.07–2025.08',description:{en:'Supported customer service and branch operations.',zh:'参与银行业务实践、客户服务与网点运营。'}}
+  ],
   awards: [
     {title:{en:'National Scholarship',zh:'国家奖学金'}},
     {title:{en:'BYD Scholarship',zh:'比亚迪奖学金'},description:{en:'Sole recipient in the college.',zh:'学院唯一。'}},
